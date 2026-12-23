@@ -1,0 +1,42 @@
+.profile {
+    border: 2px solid black;
+    margin: 20px;
+    padding: 25px;
+}
+
+.employee-name {
+    font-family: Arial;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.designation {
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.introduction {
+    font-family: Georgia;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.email {
+    text-decoration: underline;
+}
+
+.employee-details {
+    border: 1px dashed gray;
+    margin: 15px;
+    padding: 15px;
+}
+
+.department {
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+}
