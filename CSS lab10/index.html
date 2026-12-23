@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Academic Performance Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background-color: #f0f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            background-color: white;
+            width: 80%;
+            margin: auto;
+            padding: 30px;
+            border: 2px solid lightblue;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: darkblue;
+            margin-bottom: 15px;
+        }
+
+        .details, .marks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 250px;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .options label {
+            font-weight: normal;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: royalblue;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: lightblue;
+            border-radius: 8px;
+            line-height: 2;
+        }
+
+        #result h2 {
+            color: darkblue;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .details, .marks {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Academic Performance Dashboard</h1>
+
+    <div class="container">
+
+        <form id="studentForm">
+
+            <h2>Student Details</h2>
+
+            <div class="details">
+
+                <div class="form-group">
+                    <label>Student Name:</label>
+                    <input type="text" id="name" placeholder="Enter student name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Student ID:</label>
+                    <input type="number" id="studentId" placeholder="Enter student ID" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Course:</label>
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option>BCA AI/ML</option>
+                        <option>BCA</option>
+                        <option>B.Tech</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="options">
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </div>
+
+            <br>
+
+            <h2>Select Subjects</h2>
+
+            <div class="options">
+                <label><input type="checkbox" name="subject" value="Programming" checked> Programming</label>
+                <label><input type="checkbox" name="subject" value="Mathematics" checked> Mathematics</label>
+                <label><input type="checkbox" name="subject" value="Computer Science" checked> Computer Science</label>
+            </div>
+
+            <br>
+
+            <h2>Enter Subject Marks</h2>
+
+            <div class="marks">
+
+                <div class="form-group">
+                    <label>Programming:</label>
+                    <input type="number" id="mark1" placeholder="Marks out of 100" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mathematics:</label>
+                    <input type="number" id="mark2" placeholder="Marks out of 100" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Computer Science:</label>
+                    <input type="number" id="mark3" placeholder="Marks out of 100" min="0" max="100" required>
+                </div>
+
+            </div>
+
+            <button type="button" onclick="calculatePerformance()">Calculate Performance</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        alert("Welcome to Student Academic Performance Dashboard!");
+
+        let studentName = prompt("Enter your name:");
+
+        if (studentName !== null && studentName.trim() !== "") {
+            document.getElementById("name").value = studentName;
+        }
+
+        function calculatePerformance() {
+
+            let confirmCalculation = confirm("Do you want to calculate your academic performance?");
+
+            if (!confirmCalculation) {
+                return;
+            }
+
+            let name = document.getElementById("name").value;
+            let studentId = document.getElementById("studentId").value;
+            let course = document.getElementById("course").value;
+
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            let subjects = document.querySelectorAll('input[name="subject"]:checked');
+
+            let mark1 = Number(document.getElementById("mark1").value);
+            let mark2 = Number(document.getElementById("mark2").value);
+            let mark3 = Number(document.getElementById("mark3").value);
+
+            if (name.trim() === "" || studentId === "" || course === "" || gender === null || subjects.length !== 3 ||
+                document.getElementById("mark1").value === "" ||
+                document.getElementById("mark2").value === "" ||
+                document.getElementById("mark3").value === "") {
+
+                document.getElementById("result").innerHTML = "Please fill all the details and select all three subjects.";
+                return;
+            }
+
+            if (mark1 < 0 || mark1 > 100 ||
+                mark2 < 0 || mark2 > 100 ||
+                mark3 < 0 || mark3 > 100) {
+
+                document.getElementById("result").innerHTML = "Invalid marks! Enter marks between 0 and 100.";
+                return;
+            }
+
+            let total = mark1 + mark2 + mark3;
+
+            let average = total / 3;
+
+            let grade;
+
+            if (average >= 90) {
+                grade = "A+";
+            }
+
+            else if (average >= 80) {
+                grade = "A";
+            }
+
+            else if (average >= 70) {
+                grade = "B";
+            }
+
+            else if (average >= 60) {
+                grade = "C";
+            }
+
+            else if (average >= 40) {
+                grade = "D";
+            }
+
+            else {
+                grade = "Fail";
+            }
+
+            let passed = mark1 >= 40 && mark2 >= 40 && mark3 >= 40;
+
+            let eligibility = passed ? "Eligible for Next Semester" : "Not Eligible for Next Semester";
+
+            document.getElementById("result").innerHTML =
+
+                "<h2>Academic Performance Report</h2>" +
+                "<b>Student Name:</b> " + name +
+                "<br><b>Student ID:</b> " + studentId +
+                "<br><b>Course:</b> " + course +
+                "<br><b>Gender:</b> " + gender.value +
+                "<br><b>Subjects:</b> " + Array.from(subjects).map(s => s.value).join(", ") +
+                "<br><b>Programming Marks:</b> " + mark1 +
+                "<br><b>Mathematics Marks:</b> " + mark2 +
+                "<br><b>Computer Science Marks:</b> " + mark3 +
+                "<br><b>Total Marks:</b> " + total + "/300" +
+                "<br><b>Average Marks:</b> " + average.toFixed(2) +
+                "<br><b>Grade:</b> " + grade +
+                "<br><b>Result:</b> " + (passed ? "PASS" : "FAIL") +
+                "<br><b>Semester Eligibility:</b> " + eligibility;
+
+        }
+
+    </script>
+
+</body>
+</html>
